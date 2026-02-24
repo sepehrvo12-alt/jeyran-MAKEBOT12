@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جیران | ربات‌ساز هوشمند</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2');
+            font-weight: normal;
+        }
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
+        <h1 class="text-3xl font-bold text-center text-purple-600 mb-2">جیران</h1>
+        <p class="text-center text-gray-600 mb-6">ربات تلگرام خود را با هوش مصنوعی بسازید</p>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form action="/create-bot" method="post" class="space-y-4">
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="bot_name">
+                    نام ربات (برای خودت)
+                </label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" 
+                       type="text" name="bot_name" id="bot_name" required>
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="token">
+                    توکن ربات تلگرام
+                </label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" 
+                       type="text" name="token" id="token" placeholder="123456:ABCdef..." required>
+                <p class="text-xs text-gray-500 mt-1">از @BotFather بگیر</p>
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="gemini_key">
+                    کلید API جمینی
+                </label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" 
+                       type="text" name="gemini_key" id="gemini_key" placeholder="AIza..." required>
+                <p class="text-xs text-gray-500 mt-1">از makersuite.google.com بگیر</p>
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="system_prompt">
+                    پرامپت سیستم (شخصیت ربات)
+                </label>
+                <textarea class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" 
+                          name="system_prompt" id="system_prompt" rows="3" placeholder="مثلاً: تو یه مشاور مالی هستی..."></textarea>
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="welcome_message">
+                    پیام خوش‌آمدگویی
+                </label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" 
+                       type="text" name="welcome_message" id="welcome_message" value="سلام! من ربات هوشمند شما هستم.">
+            </div>
+            
+            <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200" 
+                    type="submit">
+                ساخت ربات 🚀
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center text-xs text-gray-500">
+            ساخته شده با ❤️ در جیران | ربات‌ها توسط شما مستقر می‌شوند
+        </div>
+    </div>
+</body>
+</html>
